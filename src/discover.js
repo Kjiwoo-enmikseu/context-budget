@@ -114,7 +114,7 @@ export function discoverContext(root, opts = {}) {
     for (const name of fs.readdirSync(clinerulesDir).sort()) {
       if (!name.endsWith('.md')) continue;
       const p = path.join(clinerulesDir, name);
-      files.push(makeEntry(p, path.join('.clinerules', name), 'cline', true, '.clinerules directory'));
+      files.push(makeEntry(p, `.clinerules/${name}`, 'cline', true, '.clinerules directory'));
     }
   }
 
@@ -125,7 +125,7 @@ export function discoverContext(root, opts = {}) {
       if (!/\.(mdc|md)$/.test(name)) continue;
       const p = path.join(cursorRulesDir, name);
       if (!fs.statSync(p).isFile()) continue;
-      const rel = path.join('.cursor', 'rules', name);
+      const rel = `.cursor/rules/${name}`;
       const { always, reason } = classifyCursorRule(p, rel);
       files.push(makeEntry(p, rel, 'cursor-rule', always, reason));
     }
@@ -137,7 +137,7 @@ export function discoverContext(root, opts = {}) {
     for (const name of fs.readdirSync(windsurfDir).sort()) {
       if (!name.endsWith('.md')) continue;
       const p = path.join(windsurfDir, name);
-      const rel = path.join('.windsurf', 'rules', name);
+      const rel = `.windsurf/rules/${name}`;
       const { always, reason } = classifyWindsurfRule(p);
       files.push(makeEntry(p, rel, 'windsurf-rule', always, reason));
     }
@@ -149,7 +149,7 @@ export function discoverContext(root, opts = {}) {
     for (const name of fs.readdirSync(copilotDir).sort()) {
       if (!name.endsWith('.md')) continue;
       const p = path.join(copilotDir, name);
-      const rel = path.join('.github', 'instructions', name);
+      const rel = `.github/instructions/${name}`;
       const { always, reason } = classifyCopilotInstruction(p);
       files.push(makeEntry(p, rel, 'copilot-instruction', always, reason));
     }
