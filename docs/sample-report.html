@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context budget — /root/scratch/context-budget/examples/demo-project</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#157f5f; --warn:#b3502a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:58rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-weight:600; font-size:clamp(1.7rem,3.4vw,2.4rem); margin:0 0 .3rem; }
+  .sub { color:var(--muted); font-size:.9rem; margin:0 0 2.4rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem 2rem; margin-bottom:2.6rem; }
+  .card { border-top:1px solid var(--ink); padding-top:.7rem; }
+  .card b { display:block; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.9rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .card span { color:var(--muted); font-size:.86rem; }
+  h2 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:1.2rem; font-weight:600; margin:2.6rem 0 .9rem; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--rule); }
+  th { font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--ink); }
+  td.n, th.n { text-align:right; font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  tr.cond { color:var(--muted); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.86em; background:#f1ede4; padding:.08em .32em; border-radius:2px; }
+  .finding { border-left:2px solid var(--rule); padding:.2rem 0 .2rem 1rem; margin:0 0 1.3rem; }
+  .finding.sev-warning { border-left-color:var(--warn); }
+  .finding.sev-error { border-left-color:#a5281b; }
+  .fhead { font-size:.9rem; }
+  .sev { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .finding p { margin:.35rem 0 0; }
+  .fix { color:var(--muted); font-size:.88rem; }
+  .none { color:var(--muted); }
+  footer { margin-top:3rem; color:var(--muted); font-size:.84rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Context budget</h1>
+  <p class="sub"><code>/root/scratch/context-budget/examples/demo-project</code> · context-budget v0.1.0 · estimated tokens</p>
+
+  <div class="cards">
+    <div class="card"><b>769</b><span>fixed tokens every turn</span></div>
+    <div class="card"><b>769</b><span>from 3 always-on file(s)</span></div>
+    <div class="card"><b>—</b><span>skills not included</span></div>
+    <div class="card"><b>0.6%</b><span>of a 128k context window</span></div>
+  </div>
+
+  <h2>Files</h2>
+  <table>
+    <thead><tr><th>File</th><th>Kind</th><th>Loaded</th><th class="n">Tokens</th><th class="n">Lines</th></tr></thead>
+    <tbody>
+      <tr class="">
+        <td><code>AGENTS.md</code></td>
+        <td>agents</td>
+        <td>every turn</td>
+        <td class="n">653</td>
+        <td class="n">89</td>
+      </tr>
+      <tr class="">
+        <td><code>CLAUDE.md</code></td>
+        <td>claude</td>
+        <td>every turn</td>
+        <td class="n">85</td>
+        <td class="n">11</td>
+      </tr>
+      <tr class="">
+        <td><code>.cursor/rules/style.mdc</code></td>
+        <td>cursor-rule</td>
+        <td>every turn</td>
+        <td class="n">31</td>
+        <td class="n">6</td>
+      </tr>
+      <tr class="cond">
+        <td><code>.cursor/rules/testing.mdc</code></td>
+        <td>cursor-rule</td>
+        <td>conditional</td>
+        <td class="n">33</td>
+        <td class="n">6</td>
+      </tr>
+      <tr class="cond">
+        <td><code>.github/instructions/tests.instructions.md</code></td>
+        <td>copilot-instruction</td>
+        <td>conditional</td>
+        <td class="n">23</td>
+        <td class="n">5</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Findings</h2>
+  
+      <div class="finding sev-info">
+        <div class="fhead"><span class="sev">info</span> <b>CT01</b> <code>CLAUDE.md:6</code></div>
+        <p>2 line(s) (≈33 tokens) in CLAUDE.md also appear in AGENTS.md.</p>
+        <p class="fix">Keep each instruction in one file and let the other point to it, or merge the two files.</p>
+      </div>
+      <div class="finding sev-warning">
+        <div class="fhead"><span class="sev">warning</span> <b>CT02</b> <code>AGENTS.md:1</code></div>
+        <p>Always-on files invoke more than one package manager: pnpm (AGENTS.md); npm (CLAUDE.md).</p>
+        <p class="fix">State one package manager for this project; move migration notes out of always-on context.</p>
+      </div>
+      <div class="finding sev-warning">
+        <div class="fhead"><span class="sev">warning</span> <b>CT03</b> <code>AGENTS.md:11</code></div>
+        <p>`docs/bundle-budget.md` does not exist under the project root.</p>
+        <p class="fix">Fix the path, or delete the reference — a stale path in always-on text sends the agent looking for a file that is not there.</p>
+      </div>
+      <div class="finding sev-warning">
+        <div class="fhead"><span class="sev">warning</span> <b>CT03</b> <code>AGENTS.md:32</code></div>
+        <p>`src/routes/routeTree.gen.ts` does not exist under the project root.</p>
+        <p class="fix">Fix the path, or delete the reference — a stale path in always-on text sends the agent looking for a file that is not there.</p>
+      </div>
+      <div class="finding sev-info">
+        <div class="fhead"><span class="sev">info</span> <b>CT05</b> <code>AGENTS.md:1</code></div>
+        <p>12 ALL-CAPS imperatives (MUST, NEVER, CRITICAL…) across 106 lines of always-on text.</p>
+        <p class="fix">Keep caps for the two or three rules that actually matter; restate the rest as plain sentences or tests.</p>
+      </div>
+
+  <footer>Estimates are character-based; rules are heuristics. <a href="https://github.com/Kjiwoo-enmikseu/context-budget">context-budget</a></footer>
+</main>
+</body>
+</html>

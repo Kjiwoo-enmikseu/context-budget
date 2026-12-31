@@ -1,0 +1,41 @@
+{
+  "name": "context-budget",
+  "version": "0.1.0",
+  "description": "Audit the always-on context your coding agent pays for every turn: AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, installed skill metadata.",
+  "type": "module",
+  "bin": {
+    "context-budget": "bin/context-budget.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/context-budget.js scan examples/demo-project --fail-on none"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "agent",
+    "context",
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "agents-md",
+    "tokens",
+    "lint",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kjiwoo-enmikseu/context-budget.git"
+  },
+  "homepage": "https://kjiwoo-enmikseu.github.io/context-budget/"
+}

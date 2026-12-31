@@ -1,0 +1,5 @@
+---
+description: Testing conventions for test files
+globs: "**/*.test.ts"
+---
+Unit tests use Vitest. Co-locate tests next to the component under test.

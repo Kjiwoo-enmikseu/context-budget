@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>context-budget</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#6a6a6a; --rule:#dcd7ce; --paper:#fbf9f4; --accent:#157f5f; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  main { max-width:44rem; margin:0 auto; padding:5rem 1.5rem 5rem; }
+  h1 { font-family: ui-serif, "Songti SC", Georgia, serif; font-size:2.2rem; font-weight:600; margin:0 0 .4rem; }
+  p { margin:0 0 1.2rem; }
+  .muted { color:var(--muted); font-size:.94rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(21,127,95,.35); }
+  a:hover { border-bottom-color:var(--accent); }
+  ul { list-style:none; padding:0; margin:2.4rem 0 2.4rem; }
+  li { border-top:1px solid var(--rule); padding:.9rem 0; display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+  li:last-child { border-bottom:1px solid var(--rule); }
+  li span { color:var(--muted); font-size:.9rem; }
+  pre { background:#f3efe6; border-left:2px solid var(--rule); padding:1rem 1.1rem; overflow-x:auto; font-size:.84rem; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>context-budget</h1>
+  <p>算出你的编程 agent 每一轮对话先付掉多少上下文：<code>AGENTS.md</code>、<code>CLAUDE.md</code>、Cursor / Copilot / Windsurf 规则、以及本机已安装技能的元信息。零依赖，默认完全离线。</p>
+  <ul>
+    <li><a href="./benchmark.html">10 个公开仓库的实测</a> <span>ollama 92 tokens ↔ vercel/next.js 7,145 tokens</span></li>
+    <li><a href="./sample-report.html">样例报告</a> <span>一个故意写乱的样例项目跑出来的完整 HTML 报告</span></li>
+    <li><a href="https://github.com/Kjiwoo-enmikseu/context-budget">源码与文档</a> <span>MIT</span></li>
+  </ul>
+  <p class="muted">在当前项目里跑一次：</p>
+  <pre><code>npx context-budget@latest .</code></pre>
+  <p class="muted">把用户级文件（<code>~/.claude/CLAUDE.md</code> 等）和本机已安装的技能也算进来：</p>
+  <pre><code>npx context-budget@latest . --global</code></pre>
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+---
+description: Code style rules
+alwaysApply: true
+---
+Use 2 spaces, single quotes, trailing commas. Prefer named exports over default exports.
