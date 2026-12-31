@@ -61,7 +61,7 @@
   <pre><code># 例：只取 vercel/next.js 的 AGENTS.md
 mkdir -p nextjs &amp;&amp; cd nextjs
 curl -sL https://raw.githubusercontent.com/vercel/next.js/HEAD/AGENTS.md -o AGENTS.md
-npx context-budget@latest . --format json | jq '.summary.alwaysTokens'</code></pre>
+npx @kjiwoo-enmikseu/context-budget@latest . --format json | jq '.summary.alwaysTokens'</code></pre>
   <p class="note">取文件的时刻即下表提交号对应的 main 分支（2026-12-31）。因为这个临时目录里没有仓库其他文件，<code>CT03</code>（路径失效）这一类检查不参与；下表只报文件体积这一项。</p>
 
   <h2>完整跑一遍的三个仓库</h2>
@@ -86,16 +86,16 @@ npx context-budget@latest . --format json | jq '.summary.alwaysTokens'</code></p
   </ul>
 
   <h2>自己试</h2>
-  <pre><code>npx context-budget@latest .                  # 看当前项目
-npx context-budget@latest . --global        # 加上用户级文件和本机技能
-npx context-budget@latest . --format html -o context-budget.html</code></pre>
+  <pre><code>npx @kjiwoo-enmikseu/context-budget@latest .                  # 看当前项目
+npx @kjiwoo-enmikseu/context-budget@latest . --global        # 加上用户级文件和本机技能
+npx @kjiwoo-enmikseu/context-budget@latest . --format html -o context-budget.html</code></pre>
 
   <hr>
   <footer>
     <span><a href="./index.html">← context-budget</a></span>
     <span><a href="./sample-report.html">样例报告</a></span>
     <span><a href="https://github.com/Kjiwoo-enmikseu/context-budget">源码</a></span>
-    <span><a href="https://www.npmjs.com/package/context-budget">npm</a></span>
+    <span><a href="https://www.npmjs.com/package/@kjiwoo-enmikseu/context-budget">npm</a></span>
   </footer>
 </main>
 <script>

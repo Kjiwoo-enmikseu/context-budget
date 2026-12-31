@@ -11,7 +11,7 @@ Zero runtime dependencies · offline by default · Node >= 18.17 · MIT
 **Benchmark on 10 public repos:** <https://kjiwoo-enmikseu.github.io/context-budget/benchmark.html>
 
 ```bash
-npx context-budget@latest .
+npx @kjiwoo-enmikseu/context-budget@latest .
 ```
 
 ```text
@@ -107,7 +107,7 @@ context-budget [scan] [path] [options]
 ### In CI
 
 ```yaml
-- run: npx context-budget@latest . --fail-on warning
+- run: npx @kjiwoo-enmikseu/context-budget@latest . --fail-on warning
 ```
 
 ### Skills

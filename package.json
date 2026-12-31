@@ -1,5 +1,5 @@
 {
-  "name": "context-budget",
+  "name": "@kjiwoo-enmikseu/context-budget",
   "version": "0.1.0",
   "description": "Audit the always-on context your coding agent pays for every turn: AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, installed skill metadata.",
   "type": "module",

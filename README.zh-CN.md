@@ -9,7 +9,7 @@
 **10 个公开仓库的实测：** <https://kjiwoo-enmikseu.github.io/context-budget/benchmark.html>
 
 ```bash
-npx context-budget@latest .
+npx @kjiwoo-enmikseu/context-budget@latest .
 ```
 
 ```text
@@ -99,7 +99,7 @@ context-budget [scan] [path] [options]
 ### 放进 CI
 
 ```yaml
-- run: npx context-budget@latest . --fail-on warning
+- run: npx @kjiwoo-enmikseu/context-budget@latest . --fail-on warning
 ```
 
 ### 和 skill-tuner 的关系
