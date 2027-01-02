@@ -53,6 +53,9 @@ export function toTerminalReport(discovery, audit, meta, opts = {}) {
 
   if (audit.findings.length === 0) {
     out.push(colorize('No findings. The always-on context is lean.', C.green, color));
+    if (alwaysFiles.length === 0 && s.skillCount === 0) {
+      out.push(colorize('No always-on instruction files or skills found here; try --global to include user-level files and installed skills.', C.dim, color));
+    }
     return out.join('\n');
   }
 

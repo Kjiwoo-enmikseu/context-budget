@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { discoverContext } from '../src/discover.js';
 import { runAudit, RULES } from '../src/audit.js';
 
@@ -128,6 +128,27 @@ test('CLI: json is valid, html is written, fail-on gates exit code', () => {
       code = err.status;
     }
     assert.equal(code, 1);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('CLI: rejects invalid fail-on, missing option values and file paths', () => {
+  const root = tmpProject({ 'AGENTS.md': 'Run npm test.\n' });
+  const bin = path.resolve('bin/context-budget.js');
+  const bad = [
+    [root, '--fail-on', 'bogus'],
+    [root, '--fail-on'],
+    [root, '--format'],
+    [path.join(root, 'AGENTS.md')],
+  ];
+  try {
+    for (const args of bad) {
+      const r = spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
+      assert.equal(r.status, 2, `expected exit 2 for ${args.join(' ')}`);
+    }
+    const json = execFileSync(process.execPath, [bin, root, '-f', 'json', '--fail-on', 'none', '-o', path.join(root, 'r.json')], { encoding: 'utf8' });
+    assert.equal(json.trim(), '');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

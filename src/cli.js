@@ -25,7 +25,7 @@ WHAT IT READS (always-on by default)
 OPTIONS
   --global           also include user-level instruction files and installed skill metadata
   --skills           include installed skill metadata (name + description) only
-  --format <fmt>     terminal (default) | json | markdown | html
+  -f, --format <fmt> terminal (default) | json | markdown | html
   -o, --output <f>   write the report to a file
   --fail-on <lvl>    exit 1 on findings at or above: error (default) | warning | none
   --no-color         disable ANSI colors
@@ -49,9 +49,14 @@ export function parseArgs(argv) {
     if (a === '--global') { opts.global = true; continue; }
     if (a === '--skills') { opts.skills = true; continue; }
     if (a === '--no-color') { opts.color = false; continue; }
-    if (a === '--format') { opts.format = args[++i]; continue; }
-    if (a === '-o' || a === '--output') { opts.output = args[++i]; continue; }
-    if (a === '--fail-on') { opts.failOn = args[++i]; continue; }
+    if (a === '-f' || a === '--format' || a === '-o' || a === '--output' || a === '--fail-on') {
+      const value = args[++i];
+      if (value === undefined) throw new Error(`Missing value for ${a}`);
+      if (a === '-f' || a === '--format') opts.format = value;
+      else if (a === '-o' || a === '--output') opts.output = value;
+      else opts.failOn = value;
+      continue;
+    }
     if (a.startsWith('-')) { throw new Error(`Unknown option: ${a}`); }
     if (a === 'scan') continue;
     opts.path = a;
@@ -74,10 +79,14 @@ export function main(argv = process.argv) {
     console.error(`Unknown format: ${opts.format} (use terminal | json | markdown | html)`);
     return 2;
   }
+  if (!['error', 'warning', 'none'].includes(opts.failOn)) {
+    console.error(`Unknown --fail-on level: ${opts.failOn}. Use error, warning or none.`);
+    return 2;
+  }
 
   const root = path.resolve(opts.path);
-  if (!fs.existsSync(root)) {
-    console.error(`Path does not exist: ${root}`);
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+    console.error(`Not a directory: ${opts.path}`);
     return 2;
   }
 
@@ -94,13 +103,13 @@ export function main(argv = process.argv) {
 
   if (opts.output) {
     fs.writeFileSync(opts.output, out, 'utf8');
-    console.log(`Wrote ${opts.output} (${audit.summary.filesAlways} always-on file(s), ~${audit.summary.alwaysTokens} tokens/turn, ${audit.findings.length} finding(s))`);
+    console.error(`Wrote ${opts.output} (${audit.summary.filesAlways} always-on file(s), ~${audit.summary.alwaysTokens} tokens/turn, ${audit.findings.length} finding(s))`);
   } else {
     console.log(out);
   }
 
   const rank = { error: 3, warning: 2, info: 1 };
-  const threshold = opts.failOn === 'none' ? Infinity : (rank[opts.failOn] || 3);
+  const threshold = opts.failOn === 'none' ? Infinity : rank[opts.failOn];
   const worst = audit.findings.reduce((max, f) => Math.max(max, rank[f.severity] || 0), 0);
   return worst >= threshold ? 1 : 0;
 }
